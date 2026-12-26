@@ -1,0 +1,46 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Human Risk Brief</title><style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#16181d;--muted:#5d6470;--line:#e4e4e0;--accent:#2f5bea;
+--good:#1f8a4c;--bad:#c2410c;--c1:#8a8f98;--c2:#d97706;--c3:#2f5bea;--heat0:#eef3ff;--heat1:#c2410c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111316;--card:#191c21;--ink:#eceef1;
+--muted:#9aa1ab;--line:#2a2f36;--accent:#7c9cff;--good:#4ade80;--bad:#fb923c;--c1:#7d838c;--c2:#fbbf24;--c3:#7c9cff;--heat0:#1d2533;--heat1:#fb923c}}
+*{box-sizing:border-box}html,body{overflow-x:hidden}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,sans-serif}
+main{max-width:1120px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:28px;margin:0 0 4px;letter-spacing:-.02em}h2{font-size:18px;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 20px}.note{color:var(--muted);font-size:13px;margin:6px 0 0}
+.banner{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);padding:10px 14px;border-radius:8px;margin:0 0 24px;font-size:14px}
+.grid{display:grid;gap:16px}.kpis{grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));margin-bottom:16px}
+.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.kpi .v{font-size:28px;font-weight:650;letter-spacing:-.02em}.kpi .l{color:var(--muted);font-size:13px}
+.good{color:var(--good)}.bad{color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}.heat td.n{font-weight:600}
+.ci{position:relative;height:18px;background:transparent;border-left:1px dashed var(--muted)}
+.bar{position:absolute;top:7px;height:4px;background:var(--accent);border-radius:2px}
+.dot{position:absolute;top:3px;width:12px;height:12px;border-radius:50%;background:var(--accent);margin-left:-6px}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;border:1px solid var(--line)}
+.ok{color:var(--good)}.nw{white-space:nowrap}canvas{max-width:100%}
+a{color:var(--accent)}ul{padding-left:18px}
+ main{max-width:760px} h2{margin-top:22px} @media print{body{background:#fff} .banner{display:none}}</style></head><body><main>
+<h1>Human Risk Brief · Q4</h1><p class=sub>For the Security Culture leadership team · synthetic organisation of 5,000 people</p>
+<div class=banner>Built from simulated data. <a href="index.html">Back to the dashboard</a></div>
+<h2>Bottom line</h2>
+<p><b>Short lessons shown right after a simulated phish work; the annual video does not.</b> Nudge teams clicked 38% less
+(95% CI 29–48%) and reported 47% more. The video's effect (-6%) is indistinguishable from zero.</p>
+<h2>What changed this quarter</h2><ul>
+<li><b>Finance</b> spiked during year-end close (Finance Q4 vs Q3: x1.81; other depts x1.24). Comments point to deadline pressure.</li>
+<li><b>APAC</b> reports half as often as other regions (APAC report rate 11.3% vs 22.2%; top APAC comment theme: reporting unclear). People there say they don't know how to report.</li>
+<li><b>Executives</b> are the most exposed to hard, CEO-fraud style lures (hard-email click rate: execs 28.1% vs ICs 16.5%).</li>
+<li>Highest-risk teams: SAL-APA-11 (100), HR-APA-02 (100), MAR-EME-09 (99).</li></ul>
+<h2>Recommendations</h2><ol>
+<li><b>Replace the annual video with nudge lessons for all teams.</b> Same evidence standard: roll out in waves and keep measuring.</li>
+<li><b>Fix the APAC reporting path</b>: one report button in every mail client, and a reply to every report.</li>
+<li><b>Brief Finance before year-end close</b> and pause non-urgent simulations for them during close week.</li>
+<li><b>Run targeted executive sessions</b> on payment-fraud lures.</li>
+<li><b>Use the risk model to target help, not to discipline.</b> Its top 10% of scores catch 24% of clicks (2.4x random).</li></ol>
+<h2>How confident are we?</h2>
+<p>The training result comes from a randomised experiment across 313 teams with team-clustered errors, and pre-period trends were parallel
+(p=0.90). Every group shown has at least 10 people.</p>
+</main></body></html>

@@ -1,0 +1,12 @@
+[project]
+name = "human-risk-lab"
+version = "0.1.0"
+description = "Measure, predict and change security behaviour: risk index, causal experiment analysis, explainable ML, survey NLP and a privacy-safe Claude agent."
+requires-python = ">=3.11"
+dependencies = ["numpy", "pandas", "duckdb>=1.1", "scikit-learn>=1.6", "shap", "statsmodels", "scipy", "anthropic>=2.0"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

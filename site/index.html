@@ -1,0 +1,89 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Human Risk Lab</title><style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#16181d;--muted:#5d6470;--line:#e4e4e0;--accent:#2f5bea;
+--good:#1f8a4c;--bad:#c2410c;--c1:#8a8f98;--c2:#d97706;--c3:#2f5bea;--heat0:#eef3ff;--heat1:#c2410c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111316;--card:#191c21;--ink:#eceef1;
+--muted:#9aa1ab;--line:#2a2f36;--accent:#7c9cff;--good:#4ade80;--bad:#fb923c;--c1:#7d838c;--c2:#fbbf24;--c3:#7c9cff;--heat0:#1d2533;--heat1:#fb923c}}
+*{box-sizing:border-box}html,body{overflow-x:hidden}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,sans-serif}
+main{max-width:1120px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:28px;margin:0 0 4px;letter-spacing:-.02em}h2{font-size:18px;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 20px}.note{color:var(--muted);font-size:13px;margin:6px 0 0}
+.banner{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);padding:10px 14px;border-radius:8px;margin:0 0 24px;font-size:14px}
+.grid{display:grid;gap:16px}.kpis{grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));margin-bottom:16px}
+.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.kpi .v{font-size:28px;font-weight:650;letter-spacing:-.02em}.kpi .l{color:var(--muted);font-size:13px}
+.good{color:var(--good)}.bad{color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}.heat td.n{font-weight:600}
+.ci{position:relative;height:18px;background:transparent;border-left:1px dashed var(--muted)}
+.bar{position:absolute;top:7px;height:4px;background:var(--accent);border-radius:2px}
+.dot{position:absolute;top:3px;width:12px;height:12px;border-radius:50%;background:var(--accent);margin-left:-6px}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;border:1px solid var(--line)}
+.ok{color:var(--good)}.nw{white-space:nowrap}canvas{max-width:100%}
+a{color:var(--accent)}ul{padding-left:18px}
+</style></head><body><main>
+<h1>Human Risk Lab</h1>
+<p class=sub>Measuring, predicting and changing security behaviour across a 5,000-person organisation · 313 teams · 12 months</p>
+<div class=banner><b>Synthetic data, planted effects.</b> The organisation is simulated, and six behaviours were built into it on purpose.
+The last section checks that every method here finds them. <a href="brief.html">Read the one-page executive brief →</a></div>
+
+<div class="grid kpis">
+ <div class="card kpi"><div class=l>Phishing click rate, Q4</div><div class=v>12.2%</div><div class=note>60,000 simulated emails in the year</div></div>
+ <div class="card kpi"><div class=l>Nudge training effect on clicks</div><div class="v good">-38%</div><div class=note>95% CI -48% to -29%</div></div>
+ <div class="card kpi"><div class=l>Clicks caught by top 10% risk scores</div><div class=v>24%</div><div class=note>2.4x better than random targeting</div></div>
+ <div class="card kpi"><div class=l>APAC report rate vs rest</div><div class="v bad">11% vs 22%</div><div class=note>Top APAC comment theme: unclear reporting process</div></div>
+</div>
+
+<div class="grid two">
+ <div class=card><h2>Did the training work?</h2><p class=note>Teams were randomly assigned to three arms in July. Difference-in-differences, standard errors clustered by team (313 clusters). Pre-period trends parallel: p=0.90.</p>
+  <div class=scroll><table><tr><th>Arm → outcome</th><th class=n>Change</th><th class=n>95% CI</th><th></th><th class=n>p</th></tr><tr><td>Video → clicks</td><td class=n>-6.4%</td><td class=n>-17.5% to +4.7%</td><td style='width:38%'><div class=ci style='border-left:none'><div style='position:absolute;left:47.20496894409938%;top:0;bottom:0;border-left:1px dashed var(--muted)'></div><div class=bar style='left:31.677018633540378%;width:19.698314108251992%'></div><div class=dot style='left:41.526175687666374%'></div></div></td><td class=n>p=0.26</td></tr><tr><td>Nudge → clicks</td><td class=n>-38.4%</td><td class=n>-48.2% to -28.7%</td><td style='width:38%'><div class=ci style='border-left:none'><div style='position:absolute;left:47.20496894409938%;top:0;bottom:0;border-left:1px dashed var(--muted)'></div><div class=bar style='left:4.436557231588288%;width:17.30257320319432%'></div><div class=dot style='left:13.132209405501335%'></div></div></td><td class=n>p&lt;0.001</td></tr><tr><td>Video → reports</td><td class=n>-4.3%</td><td class=n>-11.8% to +3.2%</td><td style='width:38%'><div class=ci style='border-left:none'><div style='position:absolute;left:47.20496894409938%;top:0;bottom:0;border-left:1px dashed var(--muted)'></div><div class=bar style='left:36.734693877551024%;width:13.309671694764859%'></div><div class=dot style='left:43.38952972493345%'></div></div></td><td class=n>p=0.26</td></tr><tr><td>Nudge → reports</td><td class=n>+46.6%</td><td class=n>+38.8% to +54.5%</td><td style='width:38%'><div class=ci style='border-left:none'><div style='position:absolute;left:47.20496894409938%;top:0;bottom:0;border-left:1px dashed var(--muted)'></div><div class=bar style='left:81.63265306122449%;width:13.930789707187216%'></div><div class=dot style='left:88.55368234250223%'></div></div></td><td class=n>p&lt;0.001</td></tr></table></div>
+  <p class=note>The annual video's interval crosses zero: no detectable effect (smallest effect this design could detect: 1.94 pp).
+  Team-bootstrap check on the nudge effect: -5.87 to -3.6 pp.</p></div>
+ <div class=card><h2>Click rate by training arm</h2><p class=note>Percent of simulated phishing emails clicked each month. Training started in month 7.</p><canvas id=trend height=210></canvas></div>
+</div>
+
+<div class="grid two" style="margin-top:16px">
+ <div class=card><h2>Human Risk Index, Q4</h2><p class=note>0–100, 50 = average team. Weighted from 7 indicators: click rate 30%, report rate 20%, MFA coverage 15%, time to report 10%, DLP alerts 10%, culture survey 10%, overdue training 5%.</p>
+  <div class=scroll><table class=heat><tr><th>Dept</th><th class=n>APAC</th><th class=n>Americas</th><th class=n>EMEA</th><th class=n>India</th></tr><tr><td>Engineering</td><td class=n style='background:color-mix(in srgb,var(--heat1) 49%,var(--heat0))'>65</td><td class=n style='background:color-mix(in srgb,var(--heat1) 15%,var(--heat0))'>29</td><td class=n style='background:color-mix(in srgb,var(--heat1) 21%,var(--heat0))'>36</td><td class=n style='background:color-mix(in srgb,var(--heat1) 16%,var(--heat0))'>30</td></tr><tr><td>Finance</td><td class=n style='background:color-mix(in srgb,var(--heat1) 53%,var(--heat0))'>70</td><td class=n style='background:color-mix(in srgb,var(--heat1) 46%,var(--heat0))'>63</td><td class=n style='background:color-mix(in srgb,var(--heat1) 44%,var(--heat0))'>61</td><td class=n style='background:color-mix(in srgb,var(--heat1) 39%,var(--heat0))'>55</td></tr><tr><td>HR</td><td class=n style='background:color-mix(in srgb,var(--heat1) 70%,var(--heat0))'>88</td><td class=n style='background:color-mix(in srgb,var(--heat1) 46%,var(--heat0))'>62</td><td class=n style='background:color-mix(in srgb,var(--heat1) 15%,var(--heat0))'>29</td><td class=n style='background:color-mix(in srgb,var(--heat1) 61%,var(--heat0))'>78</td></tr><tr><td>IT</td><td class=n style='background:color-mix(in srgb,var(--heat1) 27%,var(--heat0))'>42</td><td class=n style='background:color-mix(in srgb,var(--heat1) 0%,var(--heat0))'>13</td><td class=n style='background:color-mix(in srgb,var(--heat1) 5%,var(--heat0))'>19</td><td class=n style='background:color-mix(in srgb,var(--heat1) 22%,var(--heat0))'>37</td></tr><tr><td>Legal</td><td class=n style='background:color-mix(in srgb,var(--heat1) 31%,var(--heat0))'>47</td><td class=n style='background:color-mix(in srgb,var(--heat1) 18%,var(--heat0))'>33</td><td class=n style='background:color-mix(in srgb,var(--heat1) 16%,var(--heat0))'>30</td><td class=n style='background:color-mix(in srgb,var(--heat1) 20%,var(--heat0))'>34</td></tr><tr><td>Marketing</td><td class=n style='background:color-mix(in srgb,var(--heat1) 52%,var(--heat0))'>68</td><td class=n style='background:color-mix(in srgb,var(--heat1) 31%,var(--heat0))'>47</td><td class=n style='background:color-mix(in srgb,var(--heat1) 43%,var(--heat0))'>59</td><td class=n style='background:color-mix(in srgb,var(--heat1) 25%,var(--heat0))'>40</td></tr><tr><td>Operations</td><td class=n style='background:color-mix(in srgb,var(--heat1) 48%,var(--heat0))'>64</td><td class=n style='background:color-mix(in srgb,var(--heat1) 36%,var(--heat0))'>52</td><td class=n style='background:color-mix(in srgb,var(--heat1) 27%,var(--heat0))'>42</td><td class=n style='background:color-mix(in srgb,var(--heat1) 26%,var(--heat0))'>41</td></tr><tr><td>Sales</td><td class=n style='background:color-mix(in srgb,var(--heat1) 65%,var(--heat0))'>82</td><td class=n style='background:color-mix(in srgb,var(--heat1) 43%,var(--heat0))'>59</td><td class=n style='background:color-mix(in srgb,var(--heat1) 48%,var(--heat0))'>64</td><td class=n style='background:color-mix(in srgb,var(--heat1) 34%,var(--heat0))'>50</td></tr></table></div></div>
+ <div class=card><h2>Riskiest teams</h2><p class=note>The indicator that pushes each team's score up the most is its top driver.</p>
+  <div class=scroll><table><tr><th>Team</th><th>Dept</th><th>Region</th><th class=n>n</th><th class=n>Index</th><th class=n>Click</th><th>Top driver</th></tr><tr><td class=nw>SAL-APA-11</td><td>Sales</td><td>APAC</td><td class=n>15</td><td class=n><b>100</b></td><td class=n>22.2%</td><td>slow reporting</td></tr><tr><td class=nw>HR-APA-02</td><td>HR</td><td>APAC</td><td class=n>16</td><td class=n><b>100</b></td><td class=n>29.2%</td><td>clicks</td></tr><tr><td class=nw>MAR-EME-09</td><td>Marketing</td><td>EMEA</td><td class=n>15</td><td class=n><b>99</b></td><td class=n>28.9%</td><td>clicks</td></tr><tr><td class=nw>SAL-APA-10</td><td>Sales</td><td>APAC</td><td class=n>16</td><td class=n><b>99</b></td><td class=n>25.0%</td><td>clicks</td></tr><tr><td class=nw>FIN-AME-04</td><td>Finance</td><td>Americas</td><td class=n>17</td><td class=n><b>98</b></td><td class=n>23.5%</td><td>clicks</td></tr><tr><td class=nw>SAL-IND-08</td><td>Sales</td><td>India</td><td class=n>15</td><td class=n><b>98</b></td><td class=n>24.4%</td><td>clicks</td></tr><tr><td class=nw>FIN-APA-02</td><td>Finance</td><td>APAC</td><td class=n>16</td><td class=n><b>98</b></td><td class=n>27.1%</td><td>clicks</td></tr><tr><td class=nw>SAL-AME-17</td><td>Sales</td><td>Americas</td><td class=n>16</td><td class=n><b>98</b></td><td class=n>29.2%</td><td>clicks</td></tr><tr><td class=nw>SAL-APA-05</td><td>Sales</td><td>APAC</td><td class=n>16</td><td class=n><b>98</b></td><td class=n>16.7%</td><td>slow reporting</td></tr><tr><td class=nw>FIN-EME-05</td><td>Finance</td><td>EMEA</td><td class=n>16</td><td class=n><b>98</b></td><td class=n>29.2%</td><td>clicks</td></tr></table></div></div>
+</div>
+
+<div class="grid two" style="margin-top:16px">
+ <div class=card><h2>Predicting the next click</h2><p class=note>Trained on Feb–Sep, tested on Oct–Dec (15,000 emails it never saw). Features use only what was known before each email was sent.</p>
+  <table><tr><th>Model</th><th class=n>ROC AUC</th><th class=n>PR AUC</th><th class=n>Top-10% capture</th><th class=n>Brier</th></tr>
+  <tr><td>Logistic regression</td><td class=n>0.697</td><td class=n>0.25</td><td class=n>24.8%</td><td class=n>0.102</td></tr>
+  <tr><td>Gradient boosting</td><td class=n>0.688</td><td class=n>0.236</td><td class=n>24.2%</td><td class=n>0.1025</td></tr></table>
+  <p class=note>Base click rate 12.2%. The simpler model is as good here, so it is the one to ship: easier to explain to the people it scores.</p></div>
+ <div class=card><h2>Why people click (SHAP)</h2><p class=note>Average impact of each feature on the gradient-boosting prediction.</p><canvas id=shap height=230></canvas></div>
+</div>
+
+<div class="grid two" style="margin-top:16px">
+ <div class=card><h2>What employees say</h2><p class=note>3,537 survey comments sorted into 7 themes. Share of comments per region.</p><canvas id=themes height=230></canvas></div>
+ <div class=card><h2>How well the theme labels hold up</h2><p class=note>Scored on 3,237 held-out comments. The baseline learned from 300 human-labelled comments (6% of those labels disagree with the truth, as real labels do).</p>
+  <table><tr><th>Classifier</th><th class=n>Macro F1</th><th class=n>Accuracy</th></tr><tr><td>TF-IDF + logistic regression</td><td class=n>0.90</td><td class=n>90.3%</td></tr></table>
+  <p class=note>Names, emails, phone numbers and employee IDs are removed before any comment is sent to an LLM.</p></div>
+</div>
+
+<div class=card style="margin-top:16px"><h2>Did the analysis find what was planted?</h2>
+ <div class=scroll><table><tr><th>Planted in the simulation</th><th>What the analysis found</th><th></th></tr><tr><td>Nudge lessons cut clicks</td><td>-38.4% clicks (95% CI -48.2 to -28.7%)</td><td><span class=ok>✓ found</span></td></tr><tr><td>Annual video has ~no effect</td><td>-6.4% (95% CI -17.5 to 4.7%), p=0.26</td><td><span class=ok>✓ found</span></td></tr><tr><td>Finance clicks more at year-end close</td><td>Finance Q4 vs Q3: x1.81; other depts x1.24</td><td><span class=ok>✓ found</span></td></tr><tr><td>Executives fall for hard lures</td><td>hard-email click rate: execs 28.1% vs ICs 16.5%</td><td><span class=ok>✓ found</span></td></tr><tr><td>New joiners click more</td><td>&lt;6 months tenure 16.1% vs 11.2%</td><td><span class=ok>✓ found</span></td></tr><tr><td>APAC under-reports (unclear process)</td><td>APAC report rate 11.3% vs 22.2%; top APAC comment theme: reporting_unclear</td><td><span class=ok>✓ found</span></td></tr></table></div></div>
+
+<div class=card style="margin-top:16px"><h2>Responsible AI by design</h2><ul>
+ <li>The AI agent opens a separate database that holds only aggregates. Employee-level rows are not in it, so no prompt can leak them.</li>
+ <li>That database is opened read-only with file access switched off at the engine level (it cannot attach the raw database or read files), and every query is also checked: one SELECT, no writes.</li>
+ <li>No result for a group under 10 people is ever shown, in the tables, the dashboard or the agent's answers.</li>
+ <li>Every question, query and answer is written to an audit log.</li>
+ <li>Risk scores describe teams, not individuals; they are for targeting help, not for discipline.</li></ul></div>
+<p class=note>Generated 2026-12-26 20:04 · pipeline runtime 2.2s</p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+const css=getComputedStyle(document.documentElement),c=v=>css.getPropertyValue(v).trim();
+Chart.defaults.color=c('--muted');Chart.defaults.borderColor=c('--line');Chart.defaults.font.family='Inter,system-ui,sans-serif';
+const pal=[c('--c1'),c('--c2'),c('--c3'),'#0f766e','#9333ea','#db2777','#65a30d'];
+const cfg={"trend": {"type": "line", "data": {"labels": ["M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "M9", "M10", "M11", "M12"], "datasets": [{"label": "control", "data": [11.8, 12.38, 9.99, 12.79, 12.21, 11.33, 9.81, 11.57, 10.16, 13.14, 14.66, 13.9]}, {"label": "video", "data": [11.7, 12.12, 10.62, 12.9, 12.3, 11.88, 8.94, 11.34, 9.72, 12.48, 14.16, 12.96]}, {"label": "nudge", "data": [11.47, 14.25, 10.55, 14.37, 13.14, 11.97, 6.79, 8.39, 6.85, 9.5, 9.93, 8.88]}]}}, "shap": {"type": "bar", "data": {"labels": ["difficulty", "prior click rate", "month", "dept Engineering", "nudge post", "prior report rate", "dlp alerts prior", "dept IT", "dept Sales", "tenure months"], "datasets": [{"label": "mean |SHAP|", "data": [0.2477, 0.2403, 0.1352, 0.1202, 0.1193, 0.0917, 0.0847, 0.0682, 0.0666, 0.0318]}]}, "options": {"indexAxis": "y"}}, "themes": {"type": "bar", "data": {"labels": ["APAC", "Americas", "EMEA", "India"], "datasets": [{"label": "reporting unclear", "data": [34.0, 11.8, 10.8, 11.9]}, {"label": "workload pressure", "data": [10.1, 15.0, 16.1, 16.0]}, {"label": "tool friction", "data": [14.6, 18.8, 20.7, 18.5]}, {"label": "training positive", "data": [10.8, 16.9, 15.1, 17.0]}, {"label": "training fatigue", "data": [10.6, 15.6, 13.6, 13.0]}, {"label": "phishing confusion", "data": [8.8, 8.6, 9.3, 10.9]}, {"label": "leadership signal", "data": [11.1, 13.3, 14.4, 12.7]}]}, "options": {"scales": {"x": {"stacked": true}, "y": {"stacked": true, "max": 100}}}}};
+for(const [id,conf] of Object.entries(cfg)){conf.data.datasets.forEach((d,i)=>{const col=id==='shap'?c('--c3'):pal[i%pal.length];d.backgroundColor=col;d.borderColor=col;d.tension=.25});
+conf.options=Object.assign({responsive:true,plugins:{legend:{display:id!=='shap'}}},conf.options||{});new Chart(document.getElementById(id),conf)}
+</script></body></html>
