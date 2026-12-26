@@ -9,7 +9,7 @@ from pathlib import Path
 from .store import DATA, ROOT
 
 SITE = ROOT / "site"
-REPO_URL = "https://github.com/"  # set to the public repo once it's pushed
+REPO_URL = "https://github.com/octonawish-akcodes/human-risk-lab"
 
 INK, PAPER, HI, RED, TEAL, RULE, MUTED = "#172033", "#F3F5F8", "#FFE34D", "#E5484D", "#0E9F8E", "#D5DAE3", "#5B657A"
 ARM_COLOR = {"control": "#8A93A6", "video": "#3F5BD9", "nudge": TEAL}
