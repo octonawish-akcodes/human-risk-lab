@@ -1,46 +1,110 @@
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
-<title>Human Risk Brief</title><style>
-:root{--bg:#f7f7f5;--card:#fff;--ink:#16181d;--muted:#5d6470;--line:#e4e4e0;--accent:#2f5bea;
---good:#1f8a4c;--bad:#c2410c;--c1:#8a8f98;--c2:#d97706;--c3:#2f5bea;--heat0:#eef3ff;--heat1:#c2410c}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111316;--card:#191c21;--ink:#eceef1;
---muted:#9aa1ab;--line:#2a2f36;--accent:#7c9cff;--good:#4ade80;--bad:#fb923c;--c1:#7d838c;--c2:#fbbf24;--c3:#7c9cff;--heat0:#1d2533;--heat1:#fb923c}}
-*{box-sizing:border-box}html,body{overflow-x:hidden}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,sans-serif}
-main{max-width:1120px;margin:0 auto;padding:32px 16px 64px}
-h1{font-size:28px;margin:0 0 4px;letter-spacing:-.02em}h2{font-size:18px;margin:0 0 4px}
-.sub{color:var(--muted);margin:0 0 20px}.note{color:var(--muted);font-size:13px;margin:6px 0 0}
-.banner{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);padding:10px 14px;border-radius:8px;margin:0 0 24px;font-size:14px}
-.grid{display:grid;gap:16px}.kpis{grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));margin-bottom:16px}
-.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
-.kpi .v{font-size:28px;font-weight:650;letter-spacing:-.02em}.kpi .l{color:var(--muted);font-size:13px}
-.good{color:var(--good)}.bad{color:var(--bad)}
-table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
-th{color:var(--muted);font-weight:600}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
-.scroll{overflow-x:auto}.heat td.n{font-weight:600}
-.ci{position:relative;height:18px;background:transparent;border-left:1px dashed var(--muted)}
-.bar{position:absolute;top:7px;height:4px;background:var(--accent);border-radius:2px}
-.dot{position:absolute;top:3px;width:12px;height:12px;border-radius:50%;background:var(--accent);margin-left:-6px}
-.pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;border:1px solid var(--line)}
-.ok{color:var(--good)}.nw{white-space:nowrap}canvas{max-width:100%}
-a{color:var(--accent)}ul{padding-left:18px}
- main{max-width:760px} h2{margin-top:22px} @media print{body{background:#fff} .banner{display:none}}</style></head><body><main>
-<h1>Human Risk Brief · Q4</h1><p class=sub>For the Security Culture leadership team · synthetic organisation of 5,000 people</p>
-<div class=banner>Built from simulated data. <a href="index.html">Back to the dashboard</a></div>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Human Risk Brief</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#172033;--paper:#F3F5F8;--hi:#FFE34D;--red:#E5484D;--teal:#0E9F8E;--rule:#D5DAE3;--muted:#5B657A;--white:#fff;
+--display:'Bricolage Grotesque',system-ui,sans-serif;--body:'Instrument Sans',system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth}html,body{overflow-x:hidden}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;align-items:center;gap:28px;height:60px}
+.mark{font:800 19px/1 var(--display);letter-spacing:-.03em;text-decoration:none;display:flex;align-items:center;gap:9px}
+.mark i{width:14px;height:14px;background:var(--hi);border:2px solid var(--ink);border-radius:3px;display:inline-block;transform:rotate(-8deg)}
+nav ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0;font-size:15px}
+nav ul a{text-decoration:none;color:var(--muted)}nav ul a:hover{color:var(--ink)}
+.gh{font-size:15px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink);padding:6px 14px;border-radius:99px}
+.gh:hover{background:var(--ink);color:var(--paper)}
+@media(max-width:860px){nav ul{display:none}.gh{margin-left:auto}}
+
+header.hero{padding:72px 0 88px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+@media(max-width:960px){.hero .wrap{grid-template-columns:1fr;gap:40px}header.hero{padding:48px 0 64px}}
+h1{font:800 clamp(42px,6.2vw,78px)/.98 var(--display);letter-spacing:-.045em;margin:0 0 26px;text-wrap:balance}
+.lede{font-size:20px;line-height:1.55;max-width:34em;margin:0 0 28px;color:#2C3650}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:15px;color:var(--muted);padding:0;margin:0;list-style:none}
+.facts b{color:var(--ink);font-weight:650}
+
+.mail{background:var(--white);border-radius:14px;box-shadow:0 1px 0 var(--rule),0 24px 60px -28px rgba(23,32,51,.45);overflow:hidden;position:relative;transform:rotate(1.2deg)}
+.mail-bar{display:flex;gap:6px;padding:12px 16px;background:#EDF0F5;border-bottom:1px solid var(--rule)}
+.mail-bar span{width:10px;height:10px;border-radius:50%;background:#C9CFDA}
+.mail-head{padding:18px 22px 10px;font-size:14.5px;line-height:1.7}
+.mail-head .k{color:var(--muted);display:inline-block;width:62px}
+.mail-subj{font:700 21px/1.25 var(--display);letter-spacing:-.02em;padding:4px 22px 0}
+.mail-body{padding:14px 22px 22px;font-size:15.5px;line-height:1.6}
+.mail-body p{margin:0 0 12px}
+.cta-fake{display:inline-block;background:#1F6FEB;color:#fff;font-weight:600;padding:10px 18px;border-radius:6px;border:0;font:600 15px var(--body);cursor:pointer}
+.mail-actions{display:flex;gap:10px;align-items:center;padding:14px 22px;border-top:1px solid var(--rule);background:#FAFBFC;font-size:14px;color:var(--muted)}
+.mail-actions button{font:600 14px var(--body);border:1.5px solid var(--ink);background:var(--white);color:var(--ink);padding:7px 12px;border-radius:8px;cursor:pointer}
+.flag{transition:background .25s,box-shadow .25s;border-radius:3px}
+.mail.reveal .flag{background:var(--hi);box-shadow:0 0 0 3px var(--hi);color:var(--ink)}
+.flagnote{display:none;font-size:12.5px;font-weight:700;color:var(--ink);background:var(--hi);border-radius:3px;padding:0 5px;margin-left:6px;white-space:nowrap}
+.mail.reveal .flagnote{display:inline}
+.verdict{display:none;padding:16px 22px 20px;border-top:2px solid var(--ink);font-size:15.5px}
+.verdict h3{font:750 20px/1.2 var(--display);letter-spacing:-.02em;margin:0 0 6px}
+.mail.clicked .verdict.bad,.mail.reported .verdict.good{display:block}
+.mail.clicked .verdict.bad{background:#FFF1F1}.mail.reported .verdict.good{background:#EAFBF7}
+.again{background:none;border:0;padding:0;font:600 14px var(--body);text-decoration:underline;cursor:pointer;color:var(--ink);margin-top:6px}
+.hint{font-size:14px;color:var(--muted);margin:14px 4px 0;text-align:center}
+
+section{padding:88px 0;border-top:1px solid var(--rule)}
+section.alt{background:var(--white)}
+h2{font:780 clamp(32px,4.2vw,52px)/1.03 var(--display);letter-spacing:-.04em;margin:0 0 18px;max-width:16em;text-wrap:balance}
+h3{font:700 21px/1.25 var(--display);letter-spacing:-.02em;margin:0 0 8px}
+.prose{max-width:36em}.prose p{margin:0 0 16px}.small{font-size:14.5px;color:var(--muted)}
+.split{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:start;margin-top:36px}
+@media(max-width:960px){.split{grid-template-columns:1fr;gap:28px}section{padding:64px 0}}
+figure{margin:0}figcaption{font-size:14.5px;color:var(--muted);margin-top:10px;max-width:46em}
+svg text{font-family:var(--body)}
+.big{font:800 clamp(56px,8vw,104px)/.9 var(--display);letter-spacing:-.05em}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:8px 0 0}
+@media(max-width:700px){.stat-row{grid-template-columns:1fr}}
+.stat-row div{border-top:3px solid var(--ink);padding-top:12px}.stat-row b{font:800 34px/1.1 var(--display);letter-spacing:-.03em;display:block}
+.stat-row span{font-size:15px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{font-weight:600;color:var(--muted);text-align:left;padding:8px 10px;border-bottom:2px solid var(--ink);font-size:14px}
+td{padding:10px;border-bottom:1px solid var(--rule);vertical-align:top}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}.nw{white-space:nowrap}
+.tick{display:inline-flex;align-items:center;gap:6px;font-weight:650;color:var(--teal)}
+.tick::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--teal);
+-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' stroke='black' stroke-width='2.2' fill='none'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' stroke='black' stroke-width='2.2' fill='none'/%3E%3C/svg%3E") center/contain no-repeat}
+.guard{display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px;margin-top:36px}
+@media(max-width:800px){.guard{grid-template-columns:1fr}}
+.guard div{padding:20px 0;border-top:1px solid var(--rule)}.guard p{margin:0;color:#2C3650;font-size:16px}
+.quote{font:600 22px/1.35 var(--display);letter-spacing:-.015em;margin:0 0 18px;padding-left:18px;border-left:4px solid var(--hi);max-width:24em}
+.quote small{display:block;font:400 14px var(--body);color:var(--muted);margin-top:6px;letter-spacing:0}
+.ask{background:var(--ink);color:var(--paper);border-radius:16px;padding:28px;font-size:16px}
+.ask .q{font:650 19px/1.35 var(--display);margin:0 0 14px}
+.ask .a{color:#C9D1E3;margin:0}.ask code{background:#2A3550;padding:2px 6px;border-radius:4px;font-size:14px}
+footer{background:var(--ink);color:#C9D1E3;padding:56px 0;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
+@media(max-width:800px){footer .wrap{grid-template-columns:1fr}}
+footer h4{font:700 16px var(--display);color:#fff;margin:0 0 10px}footer ul{list-style:none;padding:0;margin:0;line-height:2}
+footer a{color:#fff}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.brief{max-width:720px;margin:0 auto;padding:56px 24px 80px}.brief h1{font-size:clamp(36px,5vw,54px)}
+.brief h2{font-size:24px;margin:36px 0 10px;letter-spacing:-.02em}.brief p,.brief li{max-width:38em}.brief li{margin-bottom:8px}
+.bl{font:650 22px/1.4 var(--display);letter-spacing:-.015em;background:linear-gradient(transparent 62%,var(--hi) 62%);display:inline}
+@media print{nav{display:none}.brief{padding-top:0}}</style></head><body>
+<nav><div class="wrap"><a class="mark" href="index.html"><i></i>Human Risk Lab</a><a class="gh" href="index.html">Back to the project</a></div></nav>
+<main class="brief">
+<h1>Human Risk Brief, Q4</h1><p class="small">For the security culture leadership team. Simulated organisation of 5,000 people.</p>
 <h2>Bottom line</h2>
-<p><b>Short lessons shown right after a simulated phish work; the annual video does not.</b> Nudge teams clicked 38% less
-(95% CI 29–48%) and reported 47% more. The video's effect (-6%) is indistinguishable from zero.</p>
+<p><span class="bl">Short lessons shown right after a simulated phish work; the annual video does not.</span></p>
+<p>Nudge teams clicked 38% less (95% CI 29–48%) and reported 47% more. The video's effect (-6%) can't be told apart from zero.</p>
 <h2>What changed this quarter</h2><ul>
 <li><b>Finance</b> spiked during year-end close (Finance Q4 vs Q3: x1.81; other depts x1.24). Comments point to deadline pressure.</li>
 <li><b>APAC</b> reports half as often as other regions (APAC report rate 11.3% vs 22.2%; top APAC comment theme: reporting unclear). People there say they don't know how to report.</li>
-<li><b>Executives</b> are the most exposed to hard, CEO-fraud style lures (hard-email click rate: execs 28.1% vs ICs 16.5%).</li>
+<li><b>Executives</b> are most exposed to hard, CEO-fraud style lures (hard-email click rate: execs 28.1% vs ICs 16.5%).</li>
 <li>Highest-risk teams: SAL-APA-11 (100), HR-APA-02 (100), MAR-EME-09 (99).</li></ul>
 <h2>Recommendations</h2><ol>
-<li><b>Replace the annual video with nudge lessons for all teams.</b> Same evidence standard: roll out in waves and keep measuring.</li>
-<li><b>Fix the APAC reporting path</b>: one report button in every mail client, and a reply to every report.</li>
-<li><b>Brief Finance before year-end close</b> and pause non-urgent simulations for them during close week.</li>
+<li><b>Replace the annual video with nudge lessons for all teams.</b> Roll out in waves and keep measuring.</li>
+<li><b>Fix the APAC reporting path:</b> one report button in every mail client, and a reply to every report.</li>
+<li><b>Brief Finance before year-end close,</b> and pause non-urgent simulations for them during close week.</li>
 <li><b>Run targeted executive sessions</b> on payment-fraud lures.</li>
-<li><b>Use the risk model to target help, not to discipline.</b> Its top 10% of scores catch 24% of clicks (2.4x random).</li></ol>
+<li><b>Use the risk model to target help, not to discipline.</b> Its top 10% of scores catch 24% of clicks (2.4× random).</li></ol>
 <h2>How confident are we?</h2>
-<p>The training result comes from a randomised experiment across 313 teams with team-clustered errors, and pre-period trends were parallel
-(p=0.90). Every group shown has at least 10 people.</p>
+<p>The training result comes from a randomised experiment across 313 teams with team-clustered errors, and trends before July were parallel (p = 0.90). Every group shown has at least 10 people.</p>
 </main></body></html>

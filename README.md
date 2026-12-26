@@ -7,7 +7,9 @@ python -m hrl run        # simulate -> measure -> model -> experiment -> NLP -> 
 python -m hrl ask "Which region got worse this quarter, and why?"
 ```
 
-![dashboard](docs/dashboard.png)
+![Project site](docs/dashboard.png)
+
+The project site (`site/index.html`, static, deployable anywhere) tells the story: an interactive phishing email in the hero, then the experiment, risk map, prediction model, survey voices and privacy guarantees, all with hand-built SVG charts.
 
 ## Why synthetic data, and why that's a strength
 

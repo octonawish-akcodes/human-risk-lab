@@ -4,7 +4,8 @@ from __future__ import annotations
 import argparse
 import json
 
-from . import pipeline, report
+from . import pipeline
+from . import site as report
 
 
 def main() -> None:
